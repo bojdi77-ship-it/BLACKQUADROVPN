@@ -1,6 +1,6 @@
- [
+[
 {
-  "routing": {
+"routing": {
     "balancers": [
       {
         "fallbackTag": "proxy",
@@ -4349,6 +4349,118 @@
     "serverDescription": "2 вариант авто с поиском лучшего LTE📶"
   },
   "remarks": "🇪🇺 Ⓐ LTE№2 • BLACK⚫"
+},
+{
+  "observatory": { "subjectSelector": ["node-"], "probeInterval": "30s" },
+  "routing": {
+    "balancers": [
+      { "fallbackTag": "block", "selector": ["node-"], "tag": "country-auto", "strategy": { "type": "roundRobin" } }
+    ],
+    "rules": [
+      { "balancerTag": "country-auto", "type": "field", "network": "tcp,udp" }
+    ]
+  },
+  "outbounds": [
+    {
+      "settings": { "vnext": [{ "address": "185.206.250.230", "port": 443, "users": [{ "encryption": "none", "id": "83558eb5-f155-4740-be28-20701f831655", "flow": "xtls-rprx-vision" }] }] },
+      "protocol": "vless",
+      "streamSettings": {
+        "security": "reality",
+        "realitySettings": { "shortId": "da4d87fa", "spiderX": "", "password": "Psm1ncZmzf_FFi0CqZpsXQbqARSOq81VEPTRcUlTOCg", "fingerprint": "firefox", "serverName": "hdb6.pashalloh.org" },
+        "network": "tcp"
+      },
+      "tag": "node-1"
+    },
+    {
+      "settings": { "vnext": [{ "address": "pl-o1.gsupport.support", "port": 443, "users": [{ "encryption": "none", "id": "5ec49c51-0015-4d65-ae79-f41b0cb5dd6e", "flow": "xtls-rprx-vision" }] }] },
+      "protocol": "vless",
+      "streamSettings": {
+        "security": "reality",
+        "realitySettings": { "shortId": "8718c58d3d51db59", "spiderX": "", "password": "jIq_COD-tIXTvgDn-TslFGtB_a8HVgUOOIlUByv8fkg", "fingerprint": "firefox", "serverName": "pl3.spidermanshopping.com" },
+        "network": "tcp"
+      },
+      "tag": "node-2"
+    },
+    {
+      "settings": { "vnext": [{ "address": "plrr-wawrr-4.blook.rs", "port": 443, "users": [{ "encryption": "none", "id": "a9405951-915f-43a8-8db3-601d12dff472", "flow": "xtls-rprx-vision" }] }] },
+      "protocol": "vless",
+      "streamSettings": {
+        "security": "reality",
+        "realitySettings": { "shortId": "b920", "spiderX": "/", "password": "vrHXE8g0stVjorLPazU9n0CdZwwNL-mLzf_WWoilHhE", "fingerprint": "chrome", "serverName": "plrr-wawrr-4.blook.rs" },
+        "network": "tcp"
+      },
+      "tag": "node-3"
+    },
+    {
+      "settings": { "vnext": [{ "address": "plrr-wawrr-1.blook.rs", "port": 443, "users": [{ "encryption": "none", "id": "683d378a-dc5e-45e0-b419-88a9e734888b" }] }] },
+      "protocol": "vless",
+      "streamSettings": {
+        "security": "tls",
+        "tlsSettings": { "alpn": ["h2", "http/1.1"], "fingerprint": "chrome", "serverName": "plrr-wawrr-1.blook.rs" },
+        "network": "xhttp",
+        "xhttpSettings": {
+          "mode": "stream-one",
+          "path": "/VLSpdG9k",
+          "extra": { "xmux": { "hMaxReusableSecs": "300-900", "cMaxReuseTimes": "64-128", "hMaxRequestTimes": "600-900", "maxConnections": "3-3" }, "scMinPostsIntervalMs": 30, "xPaddingBytes": "100-1000", "noGRPCHeader": true, "scMaxEachPostBytes": 1000000 },
+          "host": ""
+        }
+      },
+      "tag": "node-4"
+    },
+    {
+      "settings": { "vnext": [{ "address": "pl-waw-1.kettlebrook.xyz", "port": 443, "users": [{ "encryption": "none", "id": "6d7b042c-1c6d-420b-8738-8be7f5b07148" }] }] },
+      "protocol": "vless",
+      "streamSettings": {
+        "security": "tls",
+        "tlsSettings": { "alpn": ["h2", "http/1.1"], "fingerprint": "chrome", "serverName": "pl-waw-1.kettlebrook.xyz" },
+        "network": "xhttp",
+        "xhttpSettings": {
+          "mode": "stream-one",
+          "path": "/VLSpdG9k",
+          "extra": { "xmux": { "hMaxReusableSecs": "300-900", "cMaxReuseTimes": "64-128", "hMaxRequestTimes": "600-900", "maxConnections": "3-3" }, "scMinPostsIntervalMs": 30, "xPaddingBytes": "100-1000", "noGRPCHeader": true, "scMaxEachPostBytes": 1000000 },
+          "host": ""
+        }
+      },
+      "tag": "node-5"
+    },
+    {
+      "settings": { "vnext": [{ "address": "pl-waw-2.kettlebrook.xyz", "port": 443, "users": [{ "encryption": "none", "id": "6f677c17-cb05-4617-adb8-593a819a5b10" }] }] },
+      "protocol": "vless",
+      "streamSettings": {
+        "security": "tls",
+        "tlsSettings": { "alpn": ["h2", "http/1.1"], "fingerprint": "chrome", "serverName": "pl-waw-2.kettlebrook.xyz" },
+        "network": "xhttp",
+        "xhttpSettings": {
+          "mode": "stream-one",
+          "path": "/VLSpdG9k",
+          "extra": { "xmux": { "hMaxReusableSecs": "300-900", "cMaxReuseTimes": "64-128", "hMaxRequestTimes": "600-900", "maxConnections": "3-3" }, "scMinPostsIntervalMs": 30, "xPaddingBytes": "100-1000", "noGRPCHeader": true, "scMaxEachPostBytes": 1000000 },
+          "host": ""
+        }
+      },
+      "tag": "node-6"
+    },
+    {
+      "settings": { "vnext": [{ "address": "194.87.226.85", "port": 443, "users": [{ "encryption": "none", "id": "5ec49c51-0015-4d65-ae79-f41b0cb5dd6e", "flow": "xtls-rprx-vision" }] }] },
+      "protocol": "vless",
+      "streamSettings": {
+        "security": "reality",
+        "realitySettings": { "shortId": "8718c58d3d51db59", "spiderX": "", "password": "jIq_COD-tIXTvgDn-TslFGtB_a8HVgUOOIlUByv8fkg", "fingerprint": "firefox", "serverName": "pl1.greenzone12.com" },
+        "network": "tcp"
+      },
+      "tag": "node-7"
+    },
+    { "protocol": "blackhole", "tag": "block" }
+  ],
+  "inbounds": [
+    {
+      "settings": { "udp": true },
+      "protocol": "socks",
+      "port": 10808,
+      "tag": "socks",
+      "listen": "127.0.0.1"
+    }
+  ],
+  "meta": { "serverDescription": "Автовыбор серверов в Польше🇵🇱" },
+  "remarks": "Ⓐ Poland • BLACK⚫"
 }
 ]
-
