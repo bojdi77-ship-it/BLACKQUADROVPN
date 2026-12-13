@@ -7376,5 +7376,79 @@
   ],
   "meta": { "serverDescription": "Классические Нидерланды🛜🇳🇱" },
   "remarks": "🇳🇱Нидерланды • BLACK⚫"
+},
+  {
+  "log": {
+    "loglevel": "warning"
+  },
+  "inbounds": [
+    {
+      "tag": "socks",
+      "listen": "127.0.0.1",
+      "port": 10808,
+      "protocol": "socks",
+      "settings": {
+        "udp": true
+      }
+    },
+    {
+      "tag": "http",
+      "listen": "127.0.0.1",
+      "port": 10809,
+      "protocol": "http"
+    }
+  ],
+  "outbounds": [
+    {
+      "tag": "🇩🇪 VPN | Германия",
+      "protocol": "vless",
+      "settings": {
+        "vnext": [
+          {
+            "address": "178.214.106.17",
+            "port": 443,
+            "users": [
+              {
+                "id": "82fe3801-0f18-4e49-aca4-2c493f3b2be5",
+                "encryption": "none"
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "xhttp",
+        "security": "tls",
+        "tlsSettings": {
+          "serverName": "grw-1.avito.business",
+          "fingerprint": "firefox",
+          "alpn": [
+            "h2"
+          ]
+        },
+        "xhttpSettings": {
+          "path": "/api/v2/upload/8a3f1c5be24d2854",
+          "mode": "stream-one",
+          "extra": {
+            "xmux": {
+              "hMaxReusableSecs": "3600-6000",
+              "hKeepAlivePeriod": 45,
+              "hMaxRequestTimes": "1200-1800",
+              "maxConnections": "2"
+            },
+            "noGRPCHeader": false
+          }
+        }
+      }
+    },
+    {
+      "tag": "direct",
+      "protocol": "freedom"
+    }
+  ],
+  "meta": {
+    "serverDescription": "Классическая Германия🛜🇩🇪"
+  },
+  "remarks": "🇩🇪Германия • BLACK⚫"
 }
 ]
