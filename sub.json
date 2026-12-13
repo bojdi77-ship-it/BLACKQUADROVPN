@@ -5334,6 +5334,305 @@
   ],
   "remarks": "🇪🇺Ⓐ LTE³ • BLACK⚫"
 },
+  {
+  "routing": {
+    "balancers": [
+      { "fallbackTag": "CHAT_WL_START", "selector": ["chat-via-wl-de"], "tag": "B_WL_CHAT", "strategy": { "type": "leastPing" } },
+      { "fallbackTag": "CHAT_WL_ORIGINAL", "selector": ["chat-via-wl-pl"], "tag": "B_WL_START", "strategy": { "type": "random" } },
+      { "fallbackTag": "CHAT_WL_ALT", "selector": ["proxy"], "tag": "B_WL_ENTRY", "strategy": { "type": "leastPing" } },
+      { "fallbackTag": "CHAT_WL_BOOT", "selector": ["🇩🇪 [R] Белые списки", "🇩🇪 [S] Белые списки"], "tag": "B_WL_ALT", "strategy": { "type": "leastPing" } },
+      { "fallbackTag": "CHAT_WL_LEGACY", "selector": ["🇩🇪 [R] Белые списки", "🇩🇪 [S] Белые списки"], "tag": "B_WL_BOOT", "strategy": { "type": "random" } },
+      { "fallbackTag": "CHAT_WEB_FALL", "selector": ["chat-via-wl-de"], "tag": "B_GEMINI_WEB", "strategy": { "type": "leastPing" } }
+    ],
+    "domainStrategy": "IPIfNonMatch",
+    "rules": [
+      { "ruleTag": "dobry-web-backup", "inboundTag": ["CHAT_WEB_FALL_IN"], "balancerTag": "B_WL_CHAT", "type": "field" },
+      { "ruleTag": "dobry-wl-entry-spare", "inboundTag": ["CHAT_WL_ALT_IN"], "balancerTag": "B_WL_ALT", "type": "field" },
+      { "ruleTag": "dobry-wl-entry-boot", "inboundTag": ["CHAT_WL_BOOT_IN"], "balancerTag": "B_WL_BOOT", "type": "field" },
+      { "ruleTag": "dobry-wl-entry-legacy", "inboundTag": ["CHAT_WL_LEGACY_IN"], "type": "field", "outboundTag": "proxy" },
+      { "ruleTag": "dobry-wl-chat-cold", "inboundTag": ["CHAT_WL_START_IN"], "balancerTag": "B_WL_START", "type": "field" },
+      { "ruleTag": "dobry-wl-original", "inboundTag": ["CHAT_WL_ORIGINAL_IN"], "balancerTag": "B_WL_ENTRY", "type": "field" },
+      {
+        "ruleTag": "dobry-entry-test",
+        "port": "80,443",
+        "domain": ["full:entry-check.dobry.monster", "full:entry-check.vless.monster", "full:cp.cloudflare.com", "full:connectivitycheck.gstatic.com", "full:connectivitycheck.android.com"],
+        "type": "field",
+        "outboundTag": "proxy",
+        "network": "tcp"
+      },
+      { "domain": ["domain:azmov.ru", "domain:azmov.site"], "type": "field", "outboundTag": "proxy" },
+      { "ip": ["::/0"], "type": "field", "outboundTag": "block" },
+      { "port": "443", "type": "field", "outboundTag": "block", "network": "udp" },
+      {
+        "ruleTag": "dobry-web-primary",
+        "balancerTag": "B_GEMINI_WEB",
+        "domain": [
+          "domain:gemini.google.com","domain:gemini.google","domain:bard.google.com","domain:gemini.gstatic.com",
+          "domain:gemini.googleapis.com","domain:geminiweb-pa.clients.google.com","domain:geminiweb-pa.clients6.google.com",
+          "domain:geminiweb-pa.googleapis.com","domain:appsgenaiserver-pa.googleapis.com",
+          "domain:appsgenaiserver-pa.clients.google.com","domain:appsgenaiserver-pa.clients6.google.com",
+          "domain:robinfrontend-pa.googleapis.com","domain:geller-pa.googleapis.com",
+          "domain:proactivebackend-pa.googleapis.com","domain:generativelanguage.googleapis.com",
+          "domain:generativeai.google"
+        ],
+        "type": "field",
+        "network": "tcp"
+      },
+      {
+        "ruleTag": "dobry-wl-chat",
+        "balancerTag": "B_WL_CHAT",
+        "domain": [
+          "domain:gemini.google.com","domain:gemini.google","domain:bard.google.com","domain:gemini.gstatic.com",
+          "domain:gemini.googleapis.com","domain:geminiweb-pa.clients.google.com","domain:geminiweb-pa.clients6.google.com",
+          "domain:geminiweb-pa.googleapis.com","domain:appsgenaiserver-pa.googleapis.com",
+          "domain:appsgenaiserver-pa.clients.google.com","domain:appsgenaiserver-pa.clients6.google.com",
+          "domain:robinfrontend-pa.googleapis.com","domain:geller-pa.googleapis.com",
+          "domain:proactivebackend-pa.googleapis.com","domain:generativelanguage.googleapis.com",
+          "domain:generativeai.google","domain:antigravity.google","domain:antigravity.google.com",
+          "domain:antigravity-pa.googleapis.com","domain:antigravity.googleapis.com","domain:antigravity-unleash.goog",
+          "domain:cloudcode-pa.googleapis.com","domain:daily-cloudcode-pa.googleapis.com",
+          "domain:daily-cloudcode-pa.sandbox.googleapis.com","domain:autopush-cloudcode-pa.sandbox.googleapis.com",
+          "domain:aicode.googleapis.com","domain:cloudaicompanion.googleapis.com",
+          "domain:geminicodeassist.googleapis.com","domain:businessaicode.googleapis.com",
+          "domain:businessaicode.us.rep.googleapis.com","domain:businessaicode.eu.rep.googleapis.com",
+          "domain:businessaicode.mtls.googleapis.com","domain:aiplatform.googleapis.com",
+          "domain:aiplatform.us.rep.googleapis.com","domain:aiplatform.eu.rep.googleapis.com",
+          "domain:aiplatform.mtls.googleapis.com","domain:discoveryengine.googleapis.com",
+          "domain:us-discoveryengine.googleapis.com","domain:eu-discoveryengine.googleapis.com",
+          "domain:discoveryengine.mtls.googleapis.com","domain:us-discoveryengine.mtls.googleapis.com",
+          "domain:eu-discoveryengine.mtls.googleapis.com","domain:aistudio.google.com","domain:ai.studio",
+          "domain:ai.google.dev","domain:alkalimakersuite-pa.clients6.google.com","domain:makersuite.google.com"
+        ],
+        "type": "field",
+        "network": "tcp"
+      },
+      {
+        "ruleTag": "dobry-wl-web-resources",
+        "balancerTag": "B_WL_ENTRY",
+        "domain": [
+          "full:www.google.com","full:accounts.google.com","full:consent.google.com","full:oauth2.googleapis.com",
+          "full:accounts.googleusercontent.com","full:accounts.gstatic.com","full:ssl.gstatic.com","full:fonts.gstatic.com",
+          "full:www.gstatic.com","full:fonts.googleapis.com","full:ogads-pa.clients6.google.com",
+          "full:waa-pa.clients6.google.com","full:play.google.com","full:lh3.googleusercontent.com"
+        ],
+        "type": "field",
+        "network": "tcp"
+      },
+      { "protocol": ["bittorrent"], "type": "field", "outboundTag": "direct" },
+      { "ip": ["geoip:private"], "type": "field", "outboundTag": "direct" },
+      {
+        "domain": [
+          "domain:mtalk.google.com","domain:push.apple.com","domain:api.push.apple.com","domain:push-apple.com.akadns.net",
+          "domain:*-courier.push.apple.com","domain:do.dsp.mp.microsoft.com","domain:delivery.mp.microsoft.com","domain:wns.windows.com"
+        ],
+        "type": "field",
+        "outboundTag": "direct"
+      },
+      { "ip": ["17.249.0.0/16","17.252.0.0/16","17.57.144.0/22","17.188.128.0/18","17.188.20.0/23","17.0.0.0/8"], "type": "field", "outboundTag": "direct" },
+      {
+        "domain": [
+          "domain:2gis.ae","domain:2gis.am","domain:2gis.az","domain:2gis.by","domain:2gis.com","domain:2gis.com.cy",
+          "domain:2gis.cz","domain:2gis.ge","domain:2gis.kg","domain:2gis.kz","domain:2gis.ru","domain:2gis.tj",
+          "domain:2gis.ua","domain:2gis.uz","domain:avito.ru","domain:avito.st","domain:ok.ru","domain:okcdn.ru",
+          "domain:mycdn.me","full:st-ok-pts.cdn-vk.ru","full:st-ok.cdn-vk.ru","domain:ozon.by","domain:ozon.com",
+          "domain:ozon.com.by","domain:ozon.com.kz","domain:ozon.kz","domain:ozon.ru","domain:ozon.tm","domain:ozone.ru",
+          "domain:ozonru.me","domain:ozonusercontent.com","domain:geobasket.ru","domain:paywb.com","domain:rwb.ru",
+          "domain:wb-basket.ru","domain:wb.ru","domain:wbbasket.ru","domain:wbpay.ru","domain:wibes.ru",
+          "domain:wildberries.ru","regexp:^(.+\\.)?mail\\.ru$",
+          "regexp:^(.+\\.)?yandex\\.(aero|az|by|cloud|co\\.il|com(\\.am|\\.ge|\\.ru|\\.tr|\\.ua)?|de|ee|eu|fi|fr|jobs|kg|kz|lt|lv|md|net|org|pl|ru|st|sx|tj|tm|tr|ua|uz)$",
+          "regexp:^(.+\\.)?vk\\.(com|ru)$","regexp:^(.+\\.)?ok(cdn)?\\.ru$",
+          "regexp:^(.+\\.)?2gis\\.(ae|am|az|by|com(\\.cy)?|cz|ge|kg|kz|ru|tj|ua|uz)$",
+          "regexp:^(.+\\.)?vtb\\.ru$","regexp:^(.+\\.)?rzd\\.ru$","regexp:^(.+\\.)?gosuslugi\\.ru$",
+          "regexp:^(.+\\.)?ozon(e)?\\.ru$","regexp:^(.+\\.)?wb\\.ru$","regexp:^(.+\\.)?wildberries\\.ru$",
+          "regexp:^(.+\\.)?kinopoisk\\.ru$","regexp:^(.+\\.)?alfa.*\\.ru$","regexp:^(.+\\.)?t(2|ele2)\\.ru$",
+          "regexp:^(.+\\.)?lemanapro\\.ru$","regexp:^(.+\\.)?rutube\\.ru$","regexp:^(.+\\.)?mts.*\\.ru$",
+          "regexp:^(.+\\.)?dzen.*\\.ru$","regexp:^(.+\\.)?x5.*\\.ru$","regexp:^(.+\\.)?beeline\\.ru$",
+          "regexp:^(.+\\.)?megafon\\.ru$","regexp:^alfa(-?[a-z]+)?\\.(ru|com|biz|st)$",
+          "regexp:^api\\.(a\\.mts|avito|expf|max|mindbox)\\.ru$",
+          "regexp:^vtb(-?[a-z0-9]+)?\\.(ru|com|in|digital|site|bank\\.in|fut\\.ru|corp\\.ru|promo)$",
+          "regexp:^[0-9]+\\.mc\\.yandex\\.ru$","regexp:^[0-9]{2}\\.img\\.avito\\.st$",
+          "regexp:^sun[0-9]+(-[0-9]+)?\\.userapi\\.com$","regexp:^sso-app[0-9]+\\.vtb\\.ru$",
+          "domain:1cfresh.com","domain:1internet.tv","domain:4meeting.me","domain:5post.market","domain:alformacap.com",
+          "domain:alformacapital.com","domain:ams2-cdn.2gis.com","domain:banka-ui.dev","domain:flocktory.com",
+          "domain:beta-bank.com","domain:boosty.to","domain:bronevik.com","domain:oversecure.org","domain:chizhik.club",
+          "domain:clstorage.net","domain:dbo-dengi.online","domain:disk.2gis.com","domain:donationalerts.com",
+          "domain:edadeal.io","domain:vk.com","domain:targetads.io","domain:fb-cdn.premier.one","domain:fix-price.com",
+          "domain:gazprombank.tech","domain:investalfabank.com","domain:jivochat.com","domain:jivosite.com",
+          "domain:jsons.injector.3ebra.net","domain:jua5fcnytm.a.trbcdn.net","domain:kaspersky.com","domain:lenta.com",
+          "domain:lmru.tech","domain:magnit-ru.injector.3ebra.net","domain:megamarket.tech","domain:memealerts.com",
+          "domain:miya-news.online","domain:moex.com","domain:netmonet.co","domain:okko.sport","domain:okko.tv",
+          "domain:okolo.app","domain:userapi.com","domain:adhigh.net","domain:skcrtxr.com","domain:receive-sentry.lmru.tech",
+          "domain:russiacalling.com","domain:s3.yandex.net","domain:sistema-capital.com","domain:stats.vk-portal.net",
+          "domain:svoy.academy","domain:tamtam.chat","domain:taxsee.com","domain:tbank-online.com","domain:timeweb.cloud",
+          "domain:timeweb.com","domain:tips.tips","domain:tochka-tech.com","domain:tochka.com","domain:yastatic.net",
+          "domain:trbcdn.net","domain:tsx.x5static.net","domain:whoosh.bike","domain:vulpine.email","domain:magnit.com",
+          "domain:x5.tech","domain:youla.io","domain:zentotem.net","domain:appsflyersdk.com","domain:app-analytics-services.com",
+          "domain:24h.tv","domain:aviasales.com","domain:avs.io","domain:beeline.tv","domain:dodois.com","domain:dodois.io",
+          "domain:dodopizza.com","domain:dodostatic.net","domain:emias.info","domain:evrasia.rest","domain:kinorium.com",
+          "domain:lenta.tech","domain:moscow","domain:mosmetro.tech","domain:mradx.net","domain:mvk.com","domain:my.com",
+          "domain:naydex.net","domain:ngenix.net","domain:ozon.travel","domain:perekrestok.com","domain:premier.one",
+          "domain:psk","domain:restream-media.net","domain:rostaxi.org","domain:ru.com","domain:ru.net","domain:sberbank.com",
+          "domain:smotreshka.tv","domain:t1.cloud","domain:tatar","domain:telega.info","domain:telega.me",
+          "domain:turbopages.org","domain:uni.rest","domain:unirest.tech","domain:vk-apps.com","domain:vk-cdn.me",
+          "domain:vk-cdn.net","domain:vk-portal.net","domain:vk.cc","domain:vk.company","domain:vk.design",
+          "domain:vk.link","domain:vk.me","domain:vk.team","domain:vkgo.app","domain:vklive.app",
+          "domain:vkmessenger.app","domain:vkmessenger.com","domain:vkuser.net","domain:vkuseraudio.com",
+          "domain:vkuseraudio.net","domain:vkuserlive.net","domain:vkuservideo.com","domain:vkuservideo.net",
+          "domain:wbstatic.net","domain:webvisor.com","domain:webvisor.org","domain:x5.ai","domain:x5.com",
+          "domain:x5.digital","domain:x5.group","domain:x5.media","domain:x5.team","domain:x5static.net",
+          "domain:xn--80adxhks","domain:xn--80asehdb","domain:xn--80aswg","domain:xn--c1avg","domain:xn--d1acj3b",
+          "domain:xn--p1acf","domain:ya.cc","domain:yads.tech","domain:yandex","domain:yandex-pogoda.static-storage.net",
+          "domain:yandexadexchange.net","domain:yandexcloud.net","domain:yandexcom.net","domain:yandexmetrica.com",
+          "domain:yandexwebcache.org","domain:yastat.net","domain:yclients.com","domain:vkontakte.ru",
+          "domain:vkcache.com","domain:cdn-vk.ru","domain:odnoklassniki.ru","domain:imgsmail.ru","domain:mrgcdn.ru",
+          "domain:mytracker.com","domain:max.ru","domain:oneme.ru","domain:ya.ru","domain:appmetrica.io",
+          "domain:auth-nsdi.ru","domain:res-nsdi.ru","domain:digital.gov.ru","domain:dobro.ru","domain:evotor.ru",
+          "domain:hrlink.ru","domain:roskachestvo.gov.ru","domain:auto.ru","domain:sberbank.ru","domain:tbank.ru",
+          "domain:duma.gov.ru","domain:genproc.gov.ru","domain:gazeta.ru","domain:government.ru","domain:gu-st.ru",
+          "domain:sber.ru","domain:cdn-tinkoff.ru","domain:izbirkom.ru","domain:kp.ru","domain:kremlin.ru",
+          "domain:lenta.ru","domain:47news.ru","domain:taximaxim.ru","domain:ofd.ru","domain:onf.ru",
+          "domain:rutubelist.ru","domain:pochta.ru","domain:rambler.ru","domain:rbc.ru","domain:sochisirius.ru",
+          "domain:sportmail.ru","domain:tutu.ru","domain:cikrf.ru","domain:xn--80ajghhoc2aj1c8b.xn--p1ai"
+        ],
+        "type": "field",
+        "outboundTag": "direct"
+      },
+      {
+        "ip": [
+          "79.137.139.0/24","79.137.164.0/24","79.137.180.0/24","79.137.183.0/24","87.240.128.0/18",
+          "91.231.132.0/23","91.231.134.0/24","93.186.224.0/20","95.142.192.0/20","95.213.0.0/17",
+          "185.32.248.0/22","185.131.68.0/23","217.69.132.0/24","95.142.204.0/23","95.142.207.0/24",
+          "128.140.173.0/24","5.61.16.0/21","5.61.232.0/21","5.101.40.0/22","5.181.60.0/22","5.188.140.0/22",
+          "31.177.104.0/22","37.139.32.0/22","37.139.40.0/22","45.84.128.0/22","45.136.20.0/22","62.217.160.0/20",
+          "79.137.157.0/24","79.137.174.0/23","79.137.240.0/21","83.166.232.0/21","83.166.248.0/21",
+          "83.217.216.0/22","83.222.28.0/22","84.23.52.0/22","85.142.115.0/24","85.192.32.0/22","87.239.104.0/21",
+          "87.242.112.0/22","89.208.84.0/22","89.208.196.0/22","89.208.208.0/22","89.208.216.0/21",
+          "89.208.228.0/22","89.221.228.0/22","89.221.232.0/21","90.156.148.0/22","90.156.212.0/22",
+          "90.156.216.0/22","90.156.232.0/21","91.219.224.0/22","91.231.132.0/22","92.38.217.0/24",
+          "94.100.176.0/20","94.139.244.0/22","95.163.32.0/19","95.163.133.0/24","95.163.180.0/22",
+          "95.163.208.0/21","95.163.216.0/22","95.163.248.0/21","109.120.180.0/22","109.120.188.0/22",
+          "128.140.168.0/21","130.49.224.0/19","138.16.192.0/20","138.16.240.0/20","146.185.208.0/22",
+          "146.185.240.0/22","154.86.123.0/24","154.90.70.0/23","154.200.0.0/24","155.212.192.0/20",
+          "160.5.208.0/20","161.104.104.0/21","168.113.128.0/20","176.112.168.0/21","178.22.88.0/21",
+          "178.237.16.0/20","185.5.136.0/22","185.16.148.0/22","185.16.244.0/22","185.86.144.0/22",
+          "185.100.104.0/22","185.130.112.0/22","185.131.68.0/22","185.180.200.0/22","185.187.63.0/24",
+          "185.226.52.0/22","185.241.192.0/22","188.93.56.0/21","193.203.40.0/22","194.186.63.0/24",
+          "195.211.20.0/22","195.218.190.0/23","212.111.84.0/22","212.233.72.0/21","212.233.88.0/21",
+          "212.233.96.0/22","212.233.120.0/22","213.219.212.0/22","217.16.16.0/20","217.20.144.0/20",
+          "217.69.128.0/20","217.174.188.0/22","87.240.166.0/23","95.142.201.0/24","95.142.202.0/23",
+          "95.213.44.0/23","128.140.170.0/24","178.237.16.0/22","178.237.21.0/24","178.237.22.0/24",
+          "178.237.24.0/24","178.237.28.0/24","185.32.249.0/24","185.32.251.0/24","185.6.244.0/22",
+          "185.29.130.0/24","79.137.142.0/24","5.45.192.0/18","5.255.192.0/18","37.9.64.0/18",
+          "37.140.128.0/18","77.88.0.0/18","84.252.160.0/19","87.250.224.0/19","92.255.112.0/20",
+          "93.158.128.0/18","95.108.128.0/17","141.8.128.0/18","178.154.128.0/18","185.32.187.0/24",
+          "213.180.192.0/19","5.45.214.0/24","5.45.219.0/24","5.45.241.0/24","5.45.243.0/24","5.45.252.0/22",
+          "5.255.205.0/24","37.9.75.0/24","37.9.86.0/24","37.9.98.0/24","77.88.6.0/24","77.88.12.0/23",
+          "84.252.160.0/20","87.250.240.0/24","93.158.144.0/22","93.158.184.0/21","91.107.80.0/22",
+          "185.32.184.0/23","185.32.186.0/24"
+        ],
+        "type": "field",
+        "outboundTag": "direct"
+      }
+    ],
+    "domainMatcher": "hybrid"
+  },
+  "log": { "loglevel": "warning" },
+  "outbounds": [
+    {
+      "settings": { "vnext": [{ "address": "79.174.92.157", "port": 4464, "users": [{ "encryption": "none", "id": "65b969ad-f9f4-4deb-a7b2-c393e549e75d", "flow": "xtls-rprx-vision" }] }] },
+      "protocol": "vless",
+      "streamSettings": {
+        "tcpSettings": {},
+        "security": "reality",
+        "realitySettings": { "shortId": "ba643331", "fingerprint": "firefox", "serverName": "cbr.ru", "publicKey": "nDXEzytf6av5_xebMfco9CYGVF6NIf7kIJpVMNhILDU" },
+        "network": "tcp"
+      },
+      "tag": "proxy"
+    },
+    {
+      "settings": { "vnext": [{ "address": "31.76.111.104", "port": 54433, "users": [{ "encryption": "none", "id": "65b969ad-f9f4-4deb-a7b2-c393e549e75d", "flow": "xtls-rprx-vision" }] }] },
+      "protocol": "vless",
+      "streamSettings": {
+        "tcpSettings": {},
+        "security": "reality",
+        "realitySettings": { "shortId": "dca98755beae96bb", "fingerprint": "firefox", "serverName": "cdn-3f8237.dobry.monster", "publicKey": "4fNiFDXckrG0uYSw5V-x-YGmZh-dkRKzeFLcEKUeGWc" },
+        "sockopt": { "dialerProxy": "CHAT_WL_ORIGINAL" },
+        "finalmask": { "tcp": [{ "settings": { "length": "10-20", "interval": "10-20", "packets": "tlshello" }, "type": "fragment" }] },
+        "network": "tcp"
+      },
+      "tag": "chat-via-wl-de"
+    },
+    {
+      "settings": { "vnext": [{ "address": "45.142.212.5", "port": 8443, "users": [{ "encryption": "none", "id": "65b969ad-f9f4-4deb-a7b2-c393e549e75d", "flow": "xtls-rprx-vision" }] }] },
+      "protocol": "vless",
+      "streamSettings": {
+        "tcpSettings": {},
+        "security": "reality",
+        "realitySettings": { "shortId": "877cf2b4b108f847", "fingerprint": "firefox", "serverName": "r-b5f92d.dobry.monster", "publicKey": "fprAi0x1a-xmlUlI79aOLLEmiKnGJhk3sqcgfZ0YbAA" },
+        "sockopt": { "dialerProxy": "CHAT_WL_ORIGINAL" },
+        "finalmask": { "tcp": [{ "settings": { "length": "10-20", "interval": "10-20", "packets": "tlshello" }, "type": "fragment" }] },
+        "network": "tcp"
+      },
+      "tag": "chat-via-wl-pl"
+    },
+    {
+      "settings": { "vnext": [{ "address": "79.174.92.157", "port": 4462, "users": [{ "encryption": "none", "id": "65b969ad-f9f4-4deb-a7b2-c393e549e75d", "flow": "xtls-rprx-vision" }] }] },
+      "protocol": "vless",
+      "streamSettings": {
+        "tcpSettings": {},
+        "security": "reality",
+        "realitySettings": { "shortId": "e64ee30b", "fingerprint": "firefox", "serverName": "cbr.ru", "publicKey": "dHsg7yzOKDYWfF5FWi4wvyqxj_68QUNuls7kAREAMG8" },
+        "network": "tcp"
+      },
+      "tag": "🇩🇪 [R] Белые списки · Германия 6 🔥"
+    },
+    {
+      "settings": { "vnext": [{ "address": "87.228.32.195", "port": 8444, "users": [{ "encryption": "none", "id": "65b969ad-f9f4-4deb-a7b2-c393e549e75d", "flow": "xtls-rprx-vision" }] }] },
+      "protocol": "vless",
+      "streamSettings": {
+        "tcpSettings": {},
+        "security": "reality",
+        "realitySettings": { "shortId": "bf5ab39131c42816", "fingerprint": "firefox", "serverName": "www.rutube.ru", "publicKey": "1ybyzbrhLRTR6tVC9w3IrNSuAPQG7KUJpzfUztUnYTc" },
+        "finalmask": { "tcp": [{ "settings": { "length": "10-20", "interval": "10-20", "packets": "tlshello" }, "type": "fragment" }] },
+        "network": "tcp"
+      },
+      "tag": "🇩🇪 [S] Белые списки · Германия 10 🔥"
+    },
+    { "protocol": "freedom", "tag": "direct" },
+    { "protocol": "blackhole", "tag": "block" },
+    { "settings": { "inboundTag": "CHAT_WL_ORIGINAL_IN" }, "protocol": "loopback", "tag": "CHAT_WL_ORIGINAL" },
+    { "settings": { "inboundTag": "CHAT_WL_START_IN" }, "protocol": "loopback", "tag": "CHAT_WL_START" },
+    { "settings": { "inboundTag": "CHAT_WL_ALT_IN" }, "protocol": "loopback", "tag": "CHAT_WL_ALT" },
+    { "settings": { "inboundTag": "CHAT_WL_BOOT_IN" }, "protocol": "loopback", "tag": "CHAT_WL_BOOT" },
+    { "settings": { "inboundTag": "CHAT_WL_LEGACY_IN" }, "protocol": "loopback", "tag": "CHAT_WL_LEGACY" },
+    { "settings": { "inboundTag": "CHAT_WEB_FALL_IN" }, "protocol": "loopback", "tag": "CHAT_WEB_FALL" }
+  ],
+  "dns": { "servers": ["8.8.8.8", "8.8.4.4"], "queryStrategy": "UseIPv4" },
+  "burstObservatory": {
+    "subjectSelector": ["chat-via-wl-de", "🇩🇪 [R] Белые списки", "🇩🇪 [S] Белые списки", "proxy", "chat-via-wl-pl"],
+    "pingConfig": { "connectivity": "", "sampling": 2, "destination": "http://cp.cloudflare.com/generate_204", "interval": "120s", "timeout": "7s" }
+  },
+  "inbounds": [
+    {
+      "settings": { "udp": true, "auth": "noauth" },
+      "protocol": "socks",
+      "port": 10808,
+      "sniffing": { "enabled": true, "routeOnly": false, "destOverride": ["http", "tls", "quic"] },
+      "tag": "socks",
+      "listen": "127.0.0.1"
+    },
+    {
+      "settings": { "allowTransparent": false },
+      "protocol": "http",
+      "port": 10809,
+      "sniffing": { "enabled": true, "routeOnly": false, "destOverride": ["http", "tls", "quic"] },
+      "tag": "http",
+      "listen": "127.0.0.1"
+    }
+  ],
+  "meta": { "serverDescription": "Автоподбор LTE серверов в Польше📶🇵🇱" },
+  "remarks": "🇵🇱 ⒶPoland  LTE • BLACK⚫"
+},
 {
   "routing": {
     "balancers": [
