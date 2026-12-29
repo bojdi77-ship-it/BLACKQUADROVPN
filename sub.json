@@ -1,636 +1,636 @@
 [
-{
-  "log": {
-    "loglevel": "warning"
-  },
-  "inbounds": [
-    {
-      "tag": "socks",
-      "listen": "127.0.0.1",
-      "port": 10808,
-      "protocol": "socks",
-      "settings": {
-        "udp": true
-      }
-    },
-    {
-      "tag": "http",
-      "listen": "127.0.0.1",
-      "port": 10809,
-      "protocol": "http"
-    }
-  ],
-  "outbounds": [
-    {
-      "tag": "🇵🇱Вроцлав",
-      "protocol": "vless",
-      "settings": {
-        "vnext": [
-          {
-            "address": "palafik.free-lipe.online",
-            "port": 443,
-            "users": [
-              {
-                "id": "c3e599f3-9959-40ca-8355-bed62ad28a01",
-                "encryption": "none",
-                "flow": "xtls-rprx-vision"
-              }
-            ]
-          }
-        ]
-      },
-      "streamSettings": {
-        "network": "tcp",
-        "security": "reality",
-        "realitySettings": {
-          "serverName": "palafik.free-lipe.online",
-          "fingerprint": "firefox",
-          "publicKey": "N28co8Q8aJQWKNnggO0YYtY4tloA2ySBHm-WOYSCxgY",
-          "shortId": "75fb1036"
-        }
-      }
-    },
-    {
-      "tag": "direct",
-      "protocol": "freedom"
-    }
-  ]
-},
   {
-  "log": {
-    "loglevel": "warning"
-  },
-  "inbounds": [
-    {
-      "tag": "socks",
-      "listen": "127.0.0.1",
-      "port": 10808,
-      "protocol": "socks",
-      "settings": {
-        "udp": true
-      }
+    "log": {
+      "loglevel": "warning"
     },
-    {
-      "tag": "http",
-      "listen": "127.0.0.1",
-      "port": 10809,
-      "protocol": "http"
-    }
-  ],
-  "outbounds": [
-    {
-      "tag": "🇦🇹Вена",
-      "protocol": "vless",
-      "settings": {
-        "vnext": [
-          {
-            "address": "brivolt.free-lipe.online",
-            "port": 443,
-            "users": [
-              {
-                "id": "c3e599f3-9959-40ca-8355-bed62ad28a01",
-                "encryption": "none",
-                "flow": "xtls-rprx-vision"
-              }
-            ]
-          }
-        ]
-      },
-      "streamSettings": {
-        "network": "tcp",
-        "security": "reality",
-        "realitySettings": {
-          "serverName": "brivolt.free-lipe.online",
-          "fingerprint": "firefox",
-          "publicKey": "dYUacDc9fVrcIvM_HD0IFKHyLAuhv0R4xp9xC34Q-lU",
-          "shortId": "6f5c5d8e"
+    "inbounds": [
+      {
+        "tag": "socks",
+        "listen": "127.0.0.1",
+        "port": 10808,
+        "protocol": "socks",
+        "settings": {
+          "udp": true
         }
+      },
+      {
+        "tag": "http",
+        "listen": "127.0.0.1",
+        "port": 10809,
+        "protocol": "http"
       }
-    },
-    {
-      "tag": "direct",
-      "protocol": "freedom"
-    }
-  ]
-},
+    ],
+    "outbounds": [
+      {
+        "tag": "🇵🇱 Польша • Вроцлав",
+        "protocol": "vless",
+        "settings": {
+          "vnext": [
+            {
+              "address": "palafik.free-lipe.online",
+              "port": 443,
+              "users": [
+                {
+                  "id": "c3e599f3-9959-40ca-8355-bed62ad28a01",
+                  "encryption": "none",
+                  "flow": "xtls-rprx-vision"
+                }
+              ]
+            }
+          ]
+        },
+        "streamSettings": {
+          "network": "tcp",
+          "security": "reality",
+          "realitySettings": {
+            "serverName": "palafik.free-lipe.online",
+            "fingerprint": "firefox",
+            "publicKey": "N28co8Q8aJQWKNnggO0YYtY4tloA2ySBHm-WOYSCxgY",
+            "shortId": "75fb1036"
+          }
+        }
+      },
+      {
+        "tag": "direct",
+        "protocol": "freedom"
+      }
+    ]
+  },
   {
-  "log": {
-    "loglevel": "warning"
-  },
-  "inbounds": [
-    {
-      "tag": "socks",
-      "listen": "127.0.0.1",
-      "port": 10808,
-      "protocol": "socks",
-      "settings": {
-        "udp": true
-      }
+    "log": {
+      "loglevel": "warning"
     },
-    {
-      "tag": "http",
-      "listen": "127.0.0.1",
-      "port": 10809,
-      "protocol": "http"
-    }
-  ],
-  "outbounds": [
-    {
-      "tag": "🇺🇸Пискатауэй",
-      "protocol": "vless",
-      "settings": {
-        "vnext": [
-          {
-            "address": "bufalus.free-lipe.online",
-            "port": 443,
-            "users": [
-              {
-                "id": "c3e599f3-9959-40ca-8355-bed62ad28a01",
-                "encryption": "none",
-                "flow": "xtls-rprx-vision"
-              }
-            ]
-          }
-        ]
-      },
-      "streamSettings": {
-        "network": "tcp",
-        "security": "reality",
-        "realitySettings": {
-          "serverName": "bufalus.free-lipe.online",
-          "fingerprint": "firefox",
-          "publicKey": "r_i0Eryyxim9m-FzFpWPY77-nQuW5q9FOa9eIM862jI",
-          "shortId": "1c73561b"
+    "inbounds": [
+      {
+        "tag": "socks",
+        "listen": "127.0.0.1",
+        "port": 10808,
+        "protocol": "socks",
+        "settings": {
+          "udp": true
         }
+      },
+      {
+        "tag": "http",
+        "listen": "127.0.0.1",
+        "port": 10809,
+        "protocol": "http"
       }
-    },
-    {
-      "tag": "direct",
-      "protocol": "freedom"
-    }
-  ]
-},
+    ],
+    "outbounds": [
+      {
+        "tag": "🇦🇹 Австрия • Вена",
+        "protocol": "vless",
+        "settings": {
+          "vnext": [
+            {
+              "address": "brivolt.free-lipe.online",
+              "port": 443,
+              "users": [
+                {
+                  "id": "c3e599f3-9959-40ca-8355-bed62ad28a01",
+                  "encryption": "none",
+                  "flow": "xtls-rprx-vision"
+                }
+              ]
+            }
+          ]
+        },
+        "streamSettings": {
+          "network": "tcp",
+          "security": "reality",
+          "realitySettings": {
+            "serverName": "brivolt.free-lipe.online",
+            "fingerprint": "firefox",
+            "publicKey": "dYUacDc9fVrcIvM_HD0IFKHyLAuhv0R4xp9xC34Q-lU",
+            "shortId": "6f5c5d8e"
+          }
+        }
+      },
+      {
+        "tag": "direct",
+        "protocol": "freedom"
+      }
+    ]
+  },
   {
-  "log": {
-    "loglevel": "warning"
-  },
-  "inbounds": [
-    {
-      "tag": "socks",
-      "listen": "127.0.0.1",
-      "port": 10808,
-      "protocol": "socks",
-      "settings": {
-        "udp": true
-      }
+    "log": {
+      "loglevel": "warning"
     },
-    {
-      "tag": "http",
-      "listen": "127.0.0.1",
-      "port": 10809,
-      "protocol": "http"
-    }
-  ],
-  "outbounds": [
-    {
-      "tag": "🇫🇷Париж",
-      "protocol": "vless",
-      "settings": {
-        "vnext": [
-          {
-            "address": "murnelik.free-lipe.online",
-            "port": 443,
-            "users": [
-              {
-                "id": "c3e599f3-9959-40ca-8355-bed62ad28a01",
-                "encryption": "none",
-                "flow": "xtls-rprx-vision"
-              }
-            ]
-          }
-        ]
-      },
-      "streamSettings": {
-        "network": "tcp",
-        "security": "reality",
-        "realitySettings": {
-          "serverName": "murnelik.free-lipe.online",
-          "fingerprint": "firefox",
-          "publicKey": "pMe5iTp07PWi_Dbis2NyRUdquY559vPHoMGjqjoPukM",
-          "shortId": "39da5757"
+    "inbounds": [
+      {
+        "tag": "socks",
+        "listen": "127.0.0.1",
+        "port": 10808,
+        "protocol": "socks",
+        "settings": {
+          "udp": true
         }
+      },
+      {
+        "tag": "http",
+        "listen": "127.0.0.1",
+        "port": 10809,
+        "protocol": "http"
       }
-    },
-    {
-      "tag": "direct",
-      "protocol": "freedom"
-    }
-  ]
-},
+    ],
+    "outbounds": [
+      {
+        "tag": "🇺🇸 США • Пискатауэй",
+        "protocol": "vless",
+        "settings": {
+          "vnext": [
+            {
+              "address": "bufalus.free-lipe.online",
+              "port": 443,
+              "users": [
+                {
+                  "id": "c3e599f3-9959-40ca-8355-bed62ad28a01",
+                  "encryption": "none",
+                  "flow": "xtls-rprx-vision"
+                }
+              ]
+            }
+          ]
+        },
+        "streamSettings": {
+          "network": "tcp",
+          "security": "reality",
+          "realitySettings": {
+            "serverName": "bufalus.free-lipe.online",
+            "fingerprint": "firefox",
+            "publicKey": "r_i0Eryyxim9m-FzFpWPY77-nQuW5q9FOa9eIM862jI",
+            "shortId": "1c73561b"
+          }
+        }
+      },
+      {
+        "tag": "direct",
+        "protocol": "freedom"
+      }
+    ]
+  },
   {
-  "log": {
-    "loglevel": "warning"
-  },
-  "inbounds": [
-    {
-      "tag": "socks",
-      "listen": "127.0.0.1",
-      "port": 10808,
-      "protocol": "socks",
-      "settings": {
-        "udp": true
-      }
+    "log": {
+      "loglevel": "warning"
     },
-    {
-      "tag": "http",
-      "listen": "127.0.0.1",
-      "port": 10809,
-      "protocol": "http"
-    }
-  ],
-  "outbounds": [
-    {
-      "tag": "🇩🇪Франкфурт-На-Майне",
-      "protocol": "vless",
-      "settings": {
-        "vnext": [
-          {
-            "address": "cjamipol.free-lipe.online",
-            "port": 443,
-            "users": [
-              {
-                "id": "c3e599f3-9959-40ca-8355-bed62ad28a01",
-                "encryption": "none",
-                "flow": "xtls-rprx-vision"
-              }
-            ]
-          }
-        ]
-      },
-      "streamSettings": {
-        "network": "tcp",
-        "security": "reality",
-        "realitySettings": {
-          "serverName": "cjamipol.free-lipe.online",
-          "fingerprint": "firefox",
-          "publicKey": "AGfjefqx-Lkv-uF-O3-JYLBLgiJMXAyyFskOO4yODVk",
-          "shortId": "db4b8e94"
+    "inbounds": [
+      {
+        "tag": "socks",
+        "listen": "127.0.0.1",
+        "port": 10808,
+        "protocol": "socks",
+        "settings": {
+          "udp": true
         }
+      },
+      {
+        "tag": "http",
+        "listen": "127.0.0.1",
+        "port": 10809,
+        "protocol": "http"
       }
-    },
-    {
-      "tag": "direct",
-      "protocol": "freedom"
-    }
-  ]
-},
+    ],
+    "outbounds": [
+      {
+        "tag": "🇫🇷 Франция • Париж",
+        "protocol": "vless",
+        "settings": {
+          "vnext": [
+            {
+              "address": "murnelik.free-lipe.online",
+              "port": 443,
+              "users": [
+                {
+                  "id": "c3e599f3-9959-40ca-8355-bed62ad28a01",
+                  "encryption": "none",
+                  "flow": "xtls-rprx-vision"
+                }
+              ]
+            }
+          ]
+        },
+        "streamSettings": {
+          "network": "tcp",
+          "security": "reality",
+          "realitySettings": {
+            "serverName": "murnelik.free-lipe.online",
+            "fingerprint": "firefox",
+            "publicKey": "pMe5iTp07PWi_Dbis2NyRUdquY559vPHoMGjqjoPukM",
+            "shortId": "39da5757"
+          }
+        }
+      },
+      {
+        "tag": "direct",
+        "protocol": "freedom"
+      }
+    ]
+  },
   {
-  "log": {
-    "loglevel": "warning"
-  },
-  "inbounds": [
-    {
-      "tag": "socks",
-      "listen": "127.0.0.1",
-      "port": 10808,
-      "protocol": "socks",
-      "settings": {
-        "udp": true
-      }
+    "log": {
+      "loglevel": "warning"
     },
-    {
-      "tag": "http",
-      "listen": "127.0.0.1",
-      "port": 10809,
-      "protocol": "http"
-    }
-  ],
-  "outbounds": [
-    {
-      "tag": "🇫🇮Хельсинки",
-      "protocol": "vless",
-      "settings": {
-        "vnext": [
-          {
-            "address": "clinofins.free-lipe.online",
-            "port": 443,
-            "users": [
-              {
-                "id": "c3e599f3-9959-40ca-8355-bed62ad28a01",
-                "encryption": "none",
-                "flow": "xtls-rprx-vision"
-              }
-            ]
-          }
-        ]
-      },
-      "streamSettings": {
-        "network": "tcp",
-        "security": "reality",
-        "realitySettings": {
-          "serverName": "clinofins.free-lipe.online",
-          "fingerprint": "firefox",
-          "publicKey": "JLAicGNAv2wLBCTHzy93umOMHPRLlUILT-LdRTle_kk",
-          "shortId": "e5ebe783"
+    "inbounds": [
+      {
+        "tag": "socks",
+        "listen": "127.0.0.1",
+        "port": 10808,
+        "protocol": "socks",
+        "settings": {
+          "udp": true
         }
-      }
-    },
-    {
-      "tag": "direct",
-      "protocol": "freedom"
-    }
-  ]
-},
-{
-  "log": {
-    "loglevel": "warning"
-  },
-  "inbounds": [
-    {
-      "tag": "socks",
-      "listen": "127.0.0.1",
-      "port": 10808,
-      "protocol": "socks",
-      "settings": {
-        "udp": true
-      }
-    },
-    {
-      "tag": "http",
-      "listen": "127.0.0.1",
-      "port": 10809,
-      "protocol": "http"
-    }
-  ],
-  "outbounds": [
-    {
-      "tag": "🇳🇱Эде",
-      "protocol": "vless",
-      "settings": {
-        "vnext": [
-          {
-            "address": "tolvex-anri.free-lipe.online",
-            "port": 443,
-            "users": [
-              {
-                "id": "c3e599f3-9959-40ca-8355-bed62ad28a01",
-                "encryption": "none",
-                "flow": "xtls-rprx-vision"
-              }
-            ]
-          }
-        ]
       },
-      "streamSettings": {
-        "network": "tcp",
-        "security": "reality",
-        "realitySettings": {
-          "serverName": "tolvex-anri.free-lipe.online",
-          "fingerprint": "firefox",
-          "publicKey": "9d4zbYkxpZP45WYe9hyxgUaYI93CQS7qyyobTGaL0jc",
-          "shortId": "dfd7f51f"
-        }
+      {
+        "tag": "http",
+        "listen": "127.0.0.1",
+        "port": 10809,
+        "protocol": "http"
       }
-    },
-    {
-      "tag": "direct",
-      "protocol": "freedom"
-    }
-  ]
-},
+    ],
+    "outbounds": [
+      {
+        "tag": "🇩🇪 Германия • Франкфурт",
+        "protocol": "vless",
+        "settings": {
+          "vnext": [
+            {
+              "address": "cjamipol.free-lipe.online",
+              "port": 443,
+              "users": [
+                {
+                  "id": "c3e599f3-9959-40ca-8355-bed62ad28a01",
+                  "encryption": "none",
+                  "flow": "xtls-rprx-vision"
+                }
+              ]
+            }
+          ]
+        },
+        "streamSettings": {
+          "network": "tcp",
+          "security": "reality",
+          "realitySettings": {
+            "serverName": "cjamipol.free-lipe.online",
+            "fingerprint": "firefox",
+            "publicKey": "AGfjefqx-Lkv-uF-O3-JYLBLgiJMXAyyFskOO4yODVk",
+            "shortId": "db4b8e94"
+          }
+        }
+      },
+      {
+        "tag": "direct",
+        "protocol": "freedom"
+      }
+    ]
+  },
   {
-  "log": {
-    "loglevel": "warning"
-  },
-  "inbounds": [
-    {
-      "tag": "socks",
-      "listen": "127.0.0.1",
-      "port": 10808,
-      "protocol": "socks",
-      "settings": {
-        "udp": true
-      }
+    "log": {
+      "loglevel": "warning"
     },
-    {
-      "tag": "http",
-      "listen": "127.0.0.1",
-      "port": 10809,
-      "protocol": "http"
-    }
-  ],
-  "outbounds": [
-    {
-      "tag": "🇱🇻Рига",
-      "protocol": "vless",
-      "settings": {
-        "vnext": [
-          {
-            "address": "46.32.187.42",
-            "port": 44114,
-            "users": [
-              {
-                "id": "916f1e10-6908-4d47-a453-904c76de05e3",
-                "encryption": "mlkem768x25519plus.native.0rtt.3iOiZg-1sRMLbolai66SW2-nb3vFucbdkMUlSvNVQhQ"
-              }
-            ]
-          }
-        ]
-      },
-      "streamSettings": {
-        "network": "grpc",
-        "grpcSettings": {
-          "serviceName": "upd",
-          "multiMode": true
+    "inbounds": [
+      {
+        "tag": "socks",
+        "listen": "127.0.0.1",
+        "port": 10808,
+        "protocol": "socks",
+        "settings": {
+          "udp": true
         }
+      },
+      {
+        "tag": "http",
+        "listen": "127.0.0.1",
+        "port": 10809,
+        "protocol": "http"
       }
-    },
-    {
-      "tag": "direct",
-      "protocol": "freedom"
-    }
-  ]
-},
+    ],
+    "outbounds": [
+      {
+        "tag": "🇫🇮 Финляндия • Хельсинки",
+        "protocol": "vless",
+        "settings": {
+          "vnext": [
+            {
+              "address": "clinofins.free-lipe.online",
+              "port": 443,
+              "users": [
+                {
+                  "id": "c3e599f3-9959-40ca-8355-bed62ad28a01",
+                  "encryption": "none",
+                  "flow": "xtls-rprx-vision"
+                }
+              ]
+            }
+          ]
+        },
+        "streamSettings": {
+          "network": "tcp",
+          "security": "reality",
+          "realitySettings": {
+            "serverName": "clinofins.free-lipe.online",
+            "fingerprint": "firefox",
+            "publicKey": "JLAicGNAv2wLBCTHzy93umOMHPRLlUILT-LdRTle_kk",
+            "shortId": "e5ebe783"
+          }
+        }
+      },
+      {
+        "tag": "direct",
+        "protocol": "freedom"
+      }
+    ]
+  },
   {
-  "log": {
-    "loglevel": "warning"
-  },
-  "inbounds": [
-    {
-      "tag": "socks",
-      "listen": "127.0.0.1",
-      "port": 10808,
-      "protocol": "socks",
-      "settings": {
-        "udp": true
-      }
+    "log": {
+      "loglevel": "warning"
     },
-    {
-      "tag": "http",
-      "listen": "127.0.0.1",
-      "port": 10809,
-      "protocol": "http"
-    }
-  ],
-  "outbounds": [
-    {
-      "tag": "🇳🇱Амстердам • Мобильные🧲",
-      "protocol": "vless",
-      "settings": {
-        "vnext": [
-          {
-            "address": "194.58.42.185",
-            "port": 8449,
-            "users": [
-              {
-                "id": "916f1e10-6908-4d47-a453-904c76de05e3",
-                "encryption": "mlkem768x25519plus.native.0rtt.N2zoYlY7x7x8VyDBO-FLX1mmIM_hs9JVwjjorJ64QxM"
-              }
-            ]
-          }
-        ]
+    "inbounds": [
+      {
+        "tag": "socks",
+        "listen": "127.0.0.1",
+        "port": 10808,
+        "protocol": "socks",
+        "settings": {
+          "udp": true
+        }
       },
-      "streamSettings": {
-        "network": "xhttp",
-        "xhttpSettings": {
-          "path": "/upd",
-          "mode": "stream-up",
-          "extra": {
-            "xmux": {
-              "hMaxReusableSecs": "180-300",
-              "cMaxReuseTimes": "32-64",
-              "hMaxRequestTimes": "600-900",
-              "maxConcurrency": "2-4"
-            },
-            "scMaxEachPostBytes": "100000-200000"
+      {
+        "tag": "http",
+        "listen": "127.0.0.1",
+        "port": 10809,
+        "protocol": "http"
+      }
+    ],
+    "outbounds": [
+      {
+        "tag": "🇳🇱 Нидерланды • Эде",
+        "protocol": "vless",
+        "settings": {
+          "vnext": [
+            {
+              "address": "tolvex-anri.free-lipe.online",
+              "port": 443,
+              "users": [
+                {
+                  "id": "c3e599f3-9959-40ca-8355-bed62ad28a01",
+                  "encryption": "none",
+                  "flow": "xtls-rprx-vision"
+                }
+              ]
+            }
+          ]
+        },
+        "streamSettings": {
+          "network": "tcp",
+          "security": "reality",
+          "realitySettings": {
+            "serverName": "tolvex-anri.free-lipe.online",
+            "fingerprint": "firefox",
+            "publicKey": "9d4zbYkxpZP45WYe9hyxgUaYI93CQS7qyyobTGaL0jc",
+            "shortId": "dfd7f51f"
           }
         }
+      },
+      {
+        "tag": "direct",
+        "protocol": "freedom"
       }
-    },
-    {
-      "tag": "direct",
-      "protocol": "freedom"
-    }
-  ]
-},
+    ]
+  },
   {
-  "log": {
-    "loglevel": "warning"
-  },
-  "inbounds": [
-    {
-      "tag": "socks",
-      "listen": "127.0.0.1",
-      "port": 10808,
-      "protocol": "socks",
-      "settings": {
-        "udp": true
-      }
+    "log": {
+      "loglevel": "warning"
     },
-    {
-      "tag": "http",
-      "listen": "127.0.0.1",
-      "port": 10809,
-      "protocol": "http"
-    }
-  ],
-  "outbounds": [
-    {
-      "tag": "🇵🇱Варшава • Мобильные🧲",
-      "protocol": "vless",
-      "settings": {
-        "vnext": [
-          {
-            "address": "185.40.153.231",
-            "port": 56876,
-            "users": [
-              {
-                "id": "916f1e10-6908-4d47-a453-904c76de05e3",
-                "encryption": "mlkem768x25519plus.native.0rtt.wagJ5FPd0X0VBucoH8YJ11f3c-W_Ffo36Vi3ZWZScgE"
-              }
-            ]
-          }
-        ]
+    "inbounds": [
+      {
+        "tag": "socks",
+        "listen": "127.0.0.1",
+        "port": 10808,
+        "protocol": "socks",
+        "settings": {
+          "udp": true
+        }
       },
-      "streamSettings": {
-        "network": "xhttp",
-        "xhttpSettings": {
-          "path": "/upd",
-          "mode": "stream-up",
-          "extra": {
-            "xmux": {
-              "hMaxReusableSecs": "180-300",
-              "cMaxReuseTimes": "32-64",
-              "hMaxRequestTimes": "600-900",
-              "maxConcurrency": "2-4"
-            },
-            "scMaxEachPostBytes": "100000-200000"
+      {
+        "tag": "http",
+        "listen": "127.0.0.1",
+        "port": 10809,
+        "protocol": "http"
+      }
+    ],
+    "outbounds": [
+      {
+        "tag": "🇱🇻 Латвия • Рига",
+        "protocol": "vless",
+        "settings": {
+          "vnext": [
+            {
+              "address": "46.32.187.42",
+              "port": 44114,
+              "users": [
+                {
+                  "id": "916f1e10-6908-4d47-a453-904c76de05e3",
+                  "encryption": "mlkem768x25519plus.native.0rtt.3iOiZg-1sRMLbolai66SW2-nb3vFucbdkMUlSvNVQhQ"
+                }
+              ]
+            }
+          ]
+        },
+        "streamSettings": {
+          "network": "grpc",
+          "grpcSettings": {
+            "serviceName": "upd",
+            "multiMode": true
           }
         }
+      },
+      {
+        "tag": "direct",
+        "protocol": "freedom"
       }
-    },
-    {
-      "tag": "direct",
-      "protocol": "freedom"
-    }
-  ]
-},
+    ]
+  },
   {
-  "log": {
-    "loglevel": "warning"
-  },
-  "inbounds": [
-    {
-      "tag": "socks",
-      "listen": "127.0.0.1",
-      "port": 10808,
-      "protocol": "socks",
-      "settings": {
-        "udp": true
-      }
+    "log": {
+      "loglevel": "warning"
     },
-    {
-      "tag": "http",
-      "listen": "127.0.0.1",
-      "port": 10809,
-      "protocol": "http"
-    }
-  ],
-  "outbounds": [
-    {
-      "tag": "🇨🇿Прага • Мобильные🧲",
-      "protocol": "vless",
-      "settings": {
-        "vnext": [
-          {
-            "address": "80.93.187.251",
-            "port": 45443,
-            "users": [
-              {
-                "id": "9ad68b78-f56e-4465-8cb2-322cb826a0ec",
-                "encryption": "none",
-                "flow": "xtls-rprx-vision"
-              }
-            ]
-          }
-        ]
-      },
-      "streamSettings": {
-        "network": "tcp",
-        "security": "reality",
-        "realitySettings": {
-          "serverName": "1ouiza.khovanski.mom",
-          "fingerprint": "firefox",
-          "publicKey": "Q5sV8JEuMcVO9THPYfUb5DqnXjjs71L05XuaLphorD4",
-          "shortId": "230827a65898ce7b",
-          "spiderX": "/"
+    "inbounds": [
+      {
+        "tag": "socks",
+        "listen": "127.0.0.1",
+        "port": 10808,
+        "protocol": "socks",
+        "settings": {
+          "udp": true
         }
+      },
+      {
+        "tag": "http",
+        "listen": "127.0.0.1",
+        "port": 10809,
+        "protocol": "http"
       }
+    ],
+    "outbounds": [
+      {
+        "tag": "🇳🇱 Нидерланды • Амстердам (мобильный)",
+        "protocol": "vless",
+        "settings": {
+          "vnext": [
+            {
+              "address": "194.58.42.185",
+              "port": 8449,
+              "users": [
+                {
+                  "id": "916f1e10-6908-4d47-a453-904c76de05e3",
+                  "encryption": "mlkem768x25519plus.native.0rtt.N2zoYlY7x7x8VyDBO-FLX1mmIM_hs9JVwjjorJ64QxM"
+                }
+              ]
+            }
+          ]
+        },
+        "streamSettings": {
+          "network": "xhttp",
+          "xhttpSettings": {
+            "path": "/upd",
+            "mode": "stream-up",
+            "extra": {
+              "xmux": {
+                "hMaxReusableSecs": "180-300",
+                "cMaxReuseTimes": "32-64",
+                "hMaxRequestTimes": "600-900",
+                "maxConcurrency": "2-4"
+              },
+              "scMaxEachPostBytes": "100000-200000"
+            }
+          }
+        }
+      },
+      {
+        "tag": "direct",
+        "protocol": "freedom"
+      }
+    ]
+  },
+  {
+    "log": {
+      "loglevel": "warning"
     },
-    {
-      "tag": "direct",
-      "protocol": "freedom"
-    }
-  ]
-}
+    "inbounds": [
+      {
+        "tag": "socks",
+        "listen": "127.0.0.1",
+        "port": 10808,
+        "protocol": "socks",
+        "settings": {
+          "udp": true
+        }
+      },
+      {
+        "tag": "http",
+        "listen": "127.0.0.1",
+        "port": 10809,
+        "protocol": "http"
+      }
+    ],
+    "outbounds": [
+      {
+        "tag": "🇵🇱 Польша • Варшава (мобильный)",
+        "protocol": "vless",
+        "settings": {
+          "vnext": [
+            {
+              "address": "185.40.153.231",
+              "port": 56876,
+              "users": [
+                {
+                  "id": "916f1e10-6908-4d47-a453-904c76de05e3",
+                  "encryption": "mlkem768x25519plus.native.0rtt.wagJ5FPd0X0VBucoH8YJ11f3c-W_Ffo36Vi3ZWZScgE"
+                }
+              ]
+            }
+          ]
+        },
+        "streamSettings": {
+          "network": "xhttp",
+          "xhttpSettings": {
+            "path": "/upd",
+            "mode": "stream-up",
+            "extra": {
+              "xmux": {
+                "hMaxReusableSecs": "180-300",
+                "cMaxReuseTimes": "32-64",
+                "hMaxRequestTimes": "600-900",
+                "maxConcurrency": "2-4"
+              },
+              "scMaxEachPostBytes": "100000-200000"
+            }
+          }
+        }
+      },
+      {
+        "tag": "direct",
+        "protocol": "freedom"
+      }
+    ]
+  },
+  {
+    "log": {
+      "loglevel": "warning"
+    },
+    "inbounds": [
+      {
+        "tag": "socks",
+        "listen": "127.0.0.1",
+        "port": 10808,
+        "protocol": "socks",
+        "settings": {
+          "udp": true
+        }
+      },
+      {
+        "tag": "http",
+        "listen": "127.0.0.1",
+        "port": 10809,
+        "protocol": "http"
+      }
+    ],
+    "outbounds": [
+      {
+        "tag": "🇨🇿 Чехия • Прага (мобильный)",
+        "protocol": "vless",
+        "settings": {
+          "vnext": [
+            {
+              "address": "80.93.187.251",
+              "port": 45443,
+              "users": [
+                {
+                  "id": "9ad68b78-f56e-4465-8cb2-322cb826a0ec",
+                  "encryption": "none",
+                  "flow": "xtls-rprx-vision"
+                }
+              ]
+            }
+          ]
+        },
+        "streamSettings": {
+          "network": "tcp",
+          "security": "reality",
+          "realitySettings": {
+            "serverName": "1ouiza.khovanski.mom",
+            "fingerprint": "firefox",
+            "publicKey": "Q5sV8JEuMcVO9THPYfUb5DqnXjjs71L05XuaLphorD4",
+            "shortId": "230827a65898ce7b",
+            "spiderX": "/"
+          }
+        }
+      },
+      {
+        "tag": "direct",
+        "protocol": "freedom"
+      }
+    ]
+  }
 ]
